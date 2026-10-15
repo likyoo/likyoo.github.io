@@ -1,4 +1,5 @@
 # 🎖 Honors and Awards
+- 2026, National Scholarship of Ph.D., Ministry of Education \| 博士生国家奖学金
 - 2026, 西安交通大学“乐安育才基金”奖学金（西交共20人）
 - 2025, 中国科协青年科技人才培育工程博士生专项, 2025-2028
 - 2025, National Scholarship of Ph.D., Ministry of Education \| 博士生国家奖学金
