@@ -21,7 +21,7 @@ My full paper list can be found at <a href='https://scholar.google.com/citations
 [**Code**](https://github.com/earth-insights/SegEarth-OV-2) ![](https://img.shields.io/github/stars/earth-insights/SegEarth-OV-2?style=social)
   - We extend [SegEarth-OV](https://likyoo.github.io/SegEarth-OV) to SAR images. This is the first open vocabulary semantic segmentation work for SAR images.
 
-[SegEarth-OV3: Exploring SAM 3 for Open-Vocabulary Semantic Segmentation in Remote Sensing Images](https://arxiv.org/abs/2512.08730) (arXiv'2025) \\
+[SegEarth-OV3: Exploring SAM 3 for Open-Vocabulary Semantic Segmentation in Remote Sensing Images](https://arxiv.org/abs/2512.08730) (TIP'2026) \\
 **Kaiyu Li**, Shengqi Zhang, Yupeng Deng, Zhi Wang, Deyu Meng, Xiangyong Cao
 
 [**Code**](https://github.com/earth-insights/SegEarth-OV-3) ![](https://img.shields.io/github/stars/earth-insights/SegEarth-OV-3?style=social)
