@@ -1,4 +1,5 @@
 # 🔥 News
+- *2026.12*: Four papers on open-vocabulary benchmark, MLLM for Segmentation, and HD map construction are accepted by AAAI 2027.
 - *2026.11*: [SegEarth-OV3](https://arxiv.org/abs/2512.08730) is accepted by IEEE TIP 2026.
 - *2026.10*: I get the National Scholarship of Ph.D, again! (博士生国家奖学金) ! 🎉
 - *2026.09*: [SemiCD-VL](https://arxiv.org/abs/2405.04788) becomes an <b><font color="red">ESI Highly Cited Paper</font></b>.

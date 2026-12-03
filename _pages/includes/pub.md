@@ -54,7 +54,7 @@ Zepeng Xin\*, **Kaiyu Li\***, Luodi Chen, Wanchen Li, Yuchen Xiao, Hui Qiao, Wei
 </div>
 
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv 2026</div><img src='images/ovearth_bench.png' alt="sym" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">AAAI 2027</div><img src='images/ovearth_bench.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 [OVEarth-Bench: Evaluating Category Breadth and Query Diversity for Open-Vocabulary Earth Observation](https://arxiv.org/abs/2607.27278) \\
@@ -67,6 +67,10 @@ Zepeng Xin\*, **Kaiyu Li\***, Luodi Chen, Wanchen Li, Yuchen Xiao, Hui Qiao, Wei
 
 </div>
 </div>
+
+- **[MLLM for Segmentation]** [FIRM: Fine-Grained Intra-Token Representation of Masks for Remote Sensing Reasoning Segmentation](https://arxiv.org/abs/2608.13980), Weidong Tang\*, **Kaiyu Li\***, Yikai Wang, Yanan Wu, Haotian Gan, Shihong Wang, Xiangyong Cao, AAAI 2027. [Code](https://github.com/earth-insights/FIRM).
+
+- **[MLLM for Segmentation]** [Strong Proposals Need Better Selection: Language-Guided Remote-Sensing Segmentation with SAM3](), Jing Fu\*, **Kaiyu Li\***, Pei Liu, Shihong Wang, Xiangyong Cao, AAAI 2027. [Code]().
 
 - **[Semi-supervised Segmentation]** [RS-MTDF: Multi-Teacher Distillation and Fusion for Remote Sensing Semi-Supervised Semantic Segmentation](https://arxiv.org/abs/2506.08772), Jiayi Song\*, **Kaiyu Li\*†**, Xiangyong Cao, Deyu Meng. TGRS 2026. [Code](https://github.com/earth-insights/RS-MTDF). (Project leader)
 
@@ -160,6 +164,8 @@ Zepeng Xin\*, **Kaiyu Li\***, Luodi Chen, Wanchen Li, Yuchen Xiao, Hui Qiao, Wei
 </div>
 </div>
 
+
+- **[HD Map Construction]** [Driver2Map: Imitating Human Driving for Online High-Definition Map Construction](https://arxiv.org/abs/2608.01338), Pan Yin, Runtian Xia, Weisong Kuang, **Kaiyu Li†**, Cong Zhao, Xiangyong Cao†, [Code](https://github.com/UserBits/Driver2Map).
 - **[Open-vocabulary Remote Sensing Survey]** [Advances in open vocabulary perception for remote sensing images](https://www.cjig.cn/zh/article/doi/10.11834/jig.260163/), **Kaiyu Li**, Xiangyong Cao, Zixuan Jiang, Deyu Meng. JIG 2026. [Repo](https://github.com/earth-insights/Advanced-Earth-Observation).
 - **[Cross-view Spatial Reasoning]** [CVSBench: A Comprehensive Benchmark for Cross-view Spatial Reasoning and Dreaming](https://arxiv.org/abs/2606.22476), Ruixun Liu, Lingyu Zhang, Lanxuan Xue, **Kaiyu Li†**, Bowen Fu, Xiangyong Cao†. ECCV 2026. [Project](https://earth-insights.github.io/CVSBench).
 - **[High-Definition Map Construction]** [Driver2Map: Imitating Human Driving for Online High-Definition Map Construction](https://arxiv.org/abs/2608.01338), Pan Yin, Runtian Xia, Weisong Kuang, **Kaiyu Li†**, Cong Zhao, Xiangyong Cao†. [Code](https://github.com/UserBits/Driver2Map)
