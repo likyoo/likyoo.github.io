@@ -372,33 +372,84 @@ teaching = f"""<header class="page-heading"><h1>Teaching</h1></header>
 </ul></section>
 {mentoring}
 """
-blog = """<header class="page-heading"><h1>Blog</h1></header>
-<p class="muted">No posts yet. New articles will be added here.</p>"""
+POST_SLUG = "how-to-build-a-remote-sensing-paper-website"
+POST_TITLE = "How to Build a Remote Sensing Paper Website"
+POST_DESCRIPTION = (
+    "How I built Research Atlas from a GitHub paper list, "
+    "with search, bilingual reading guides, and twice-weekly updates. "
+    "Includes the agent skill."
+)
+POST_ASSETS = "assets/blog/remote-sensing-paper-website"
+skill_source = (ROOT / POST_ASSETS / "remote-sensing-atlas/SKILL.md").read_text(encoding="utf-8")
+POST_VERSIONS = {
+    f"blog/{POST_SLUG}": {
+        "title": POST_TITLE,
+        "description": POST_DESCRIPTION,
+        "lang": "en",
+    },
+    f"blog/{POST_SLUG}-zh": {
+        "title": "如何构造一个遥感论文网站",
+        "description": "给 GitHub 上的遥感论文清单做一个网站，加入搜索、分类和中英文导读，再设置每周更新。文末附英文 agent skill。",
+        "lang": "zh-CN",
+    },
+}
+post_pages = {}
+for route in POST_VERSIONS:
+    post_source = (ROOT / f"content/{route}.html").read_text(encoding="utf-8")
+    if post_source.count("{{AGENT_SKILL}}") != 1:
+        raise ValueError(f"{route} must embed its downloadable skill exactly once.")
+    post_pages[route] = post_source.replace("{{AGENT_SKILL}}", escape(skill_source))
+blog = f"""<header class="page-heading"><h1>Blog</h1></header>
+<article class="blog-entry">
+<a class="blog-entry-image" href="blog/{POST_SLUG}.html" aria-label="{POST_TITLE}">
+<img src="{POST_ASSETS}/atlas-home.png" alt="Research Atlas homepage with its rotating Earth and paper highlights" width="1440" height="1000"></a>
+<div class="post-meta"><time datetime="2026-12-07">December 7, 2026</time><span>Research tools</span></div>
+<h2><a href="blog/{POST_SLUG}.html">{POST_TITLE}</a></h2>
+<p>{POST_DESCRIPTION}</p>
+<div class="post-read-links"><a class="post-read-link" href="blog/{POST_SLUG}.html" lang="en" hreflang="en">Read in English <span aria-hidden="true">&rarr;</span></a>
+<a class="post-read-link" href="blog/{POST_SLUG}-zh.html" lang="zh-CN" hreflang="zh-CN">阅读中文版 <span aria-hidden="true">&rarr;</span></a></div>
+</article>"""
 
 PAGES = dict(index=home, publications=publications, experience=experience, honors=honors, services=services, teaching=teaching, blog=blog)
-for name, label in NAV:
-    navigation = "".join(f'<a href="{key}.html"{" aria-current=\"page\"" if key == name else ""}>{value}</a>' for key, value in NAV)
+PAGE_LABELS = dict(NAV)
+PAGES.update(post_pages)
+PAGE_LABELS.update({route: version["title"] for route, version in POST_VERSIONS.items()})
+for name, page_content in PAGES.items():
+    label = PAGE_LABELS[name]
+    prefix = "../" * name.count("/")
+    active_page = name.split("/")[0]
+    version = POST_VERSIONS.get(name, {})
+    language = version.get("lang", "en")
+    description = version.get("description", "Kaiyu Li, Ph.D. student at Xi'an Jiaotong University. Open-vocabulary perception, vision-language models, and agents for remote sensing.")
+    alternates = "".join(
+        f'<link rel="alternate" hreflang="{value["lang"]}" href="{Path(route).name}.html">'
+        for route, value in POST_VERSIONS.items()
+    ) if version else ""
+    navigation = "".join(f'<a href="{prefix}{key}.html"{" aria-current=\"page\"" if key == active_page else ""}>{value}</a>' for key, value in NAV)
     document = f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="{language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{label} | Kaiyu Li (李开宇)</title>
-<meta name="description" content="Kaiyu Li, Ph.D. student at Xi'an Jiaotong University. Open-vocabulary perception, vision-language models, and agents for remote sensing.">
-<meta name="theme-color" content="#243331"><link rel="icon" href="assets/profile-original.jpg">
-<link rel="stylesheet" href="assets/style.css"><script src="assets/app.js" defer></script></head>
+<meta name="description" content="{escape(description)}">
+{alternates}
+<meta name="theme-color" content="#243331"><link rel="icon" href="{prefix}assets/profile-original.jpg">
+<link rel="stylesheet" href="{prefix}assets/style.css"><script src="{prefix}assets/app.js" defer></script></head>
 <body data-page="{name}"><a class="skip-link" href="#main">Skip to content</a>
-<header class="topbar"><div class="nav-wrap"><a class="site-name" href="index.html">Kaiyu Li<span> / 李开宇</span></a>
+<header class="topbar"><div class="nav-wrap"><a class="site-name" href="{prefix}index.html">Kaiyu Li<span> / 李开宇</span></a>
 <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
 <nav id="site-nav" aria-label="Main navigation">{navigation}</nav></div></header>
 <div class="layout"><aside class="profile" aria-label="Personal information">
-<a href="assets/profile-original.jpg" class="portrait-link" aria-label="View Kaiyu Li's full-resolution portrait" title="View original photo"><img class="portrait" src="assets/profile-original.jpg" alt="Kaiyu Li speaking at a conference" width="2430" height="2341"></a>
+<a href="{prefix}assets/profile-original.jpg" class="portrait-link" aria-label="View Kaiyu Li's full-resolution portrait" title="View original photo"><img class="portrait" src="{prefix}assets/profile-original.jpg" alt="Kaiyu Li speaking at a conference" width="2430" height="2341"></a>
 <h2>Kaiyu Li <span>李开宇</span></h2><p class="profile-role">Ph.D. Student</p><p class="profile-university"><a href="https://www.xjtu.edu.cn/">Xi'an Jiaotong University</a></p>
 <a class="profile-email" href="mailto:likyoo@stu.xjtu.edu.cn">likyoo@stu.xjtu.edu.cn</a>
 <p class="profile-wechat">WeChat: likyoo7</p>
-<div class="profile-links"><a href="{SCHOLAR}"><img src="assets/icons/googlescholar.svg" alt="" aria-hidden="true" width="16" height="16">Google Scholar</a>
-<a href="https://github.com/likyoo"><img src="assets/icons/github.svg" alt="" aria-hidden="true" width="16" height="16">GitHub</a>
-<a href="https://dblp.org/pid/131/2839.html"><img src="assets/icons/dblp.svg" alt="" aria-hidden="true" width="16" height="16">DBLP</a>
-<a href="https://orcid.org/0000-0002-8015-6245"><img src="assets/icons/orcid.svg" alt="" aria-hidden="true" width="16" height="16">ORCID</a></div></aside>
-<main id="main">{PAGES[name]}</main></div>
+<div class="profile-links"><a href="{SCHOLAR}"><img src="{prefix}assets/icons/googlescholar.svg" alt="" aria-hidden="true" width="16" height="16">Google Scholar</a>
+<a href="https://github.com/likyoo"><img src="{prefix}assets/icons/github.svg" alt="" aria-hidden="true" width="16" height="16">GitHub</a>
+<a href="https://dblp.org/pid/131/2839.html"><img src="{prefix}assets/icons/dblp.svg" alt="" aria-hidden="true" width="16" height="16">DBLP</a>
+<a href="https://orcid.org/0000-0002-8015-6245"><img src="{prefix}assets/icons/orcid.svg" alt="" aria-hidden="true" width="16" height="16">ORCID</a></div></aside>
+<main id="main">{page_content}</main></div>
 <footer class="site-footer"><span>&copy; 2026 Kaiyu Li</span><a href="#main">Back to top &uarr;</a></footer>
 </body></html>"""
-    (ROOT / f"{name}.html").write_text(document, encoding="utf-8")
+    destination = ROOT / f"{name}.html"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(document, encoding="utf-8")
 print(f"Built {len(PAGES)} pages; imported {len(papers)} unique publications and {len(news_items)} news entries.")

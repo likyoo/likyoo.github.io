@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="550" viewBox="0 0 1120 550" role="img" aria-labelledby="title desc">
+<title id="title">A resumable literature maintenance workflow</title>
+<desc id="desc">Search and review candidates, normalize selected paper records, acquire sourced bilingual guides, then validate and publish. Unresolved checks enter a pending queue and rejoin the appropriate stage during the next run.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#748982"/></marker></defs>
+<rect width="1120" height="550" fill="#f7faf8"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#243331">
+<text x="46" y="54" font-size="28" font-weight="650">Updating the collection</text>
+<text x="46" y="85" font-size="16" fill="#60716a">Check new papers and pick up unfinished tasks from the previous run.</text>
+<g stroke="#d5e0da" fill="#fff">
+<rect x="46" y="139" width="223" height="150" rx="6"/><rect x="313" y="139" width="223" height="150" rx="6"/>
+<rect x="580" y="139" width="223" height="150" rx="6"/><rect x="847" y="139" width="227" height="150" rx="6"/>
+</g>
+<g font-size="20" font-weight="600">
+<text x="66" y="176">Discover</text><text x="333" y="176">Normalize</text><text x="600" y="176">Enrich</text><text x="867" y="176">Publish</text>
+</g>
+<g font-size="16" fill="#53675d">
+<text x="66" y="213">Search + citation trails</text><text x="66" y="243">Review for relevance</text>
+<text x="333" y="213">Identity + memberships</text><text x="333" y="243">Dates + affiliations</text>
+<text x="600" y="213">Bilingual guides</text><text x="600" y="243">Sources + attribution</text>
+<text x="867" y="213">Tests + strict build</text><text x="867" y="243">Deployment check</text>
+</g>
+<g stroke="#748982" stroke-width="2" fill="none" marker-end="url(#arrow)">
+<path d="M269 214H305"/><path d="M536 214H572"/><path d="M803 214H839"/>
+<path d="M425 289V345H558V370"/><path d="M692 289V345H558V370"/>
+<path d="M313 420H157V297"/>
+</g>
+<rect x="313" y="379" width="490" height="92" rx="6" fill="#e8f2ed" stroke="#c9ddd1"/>
+<text x="335" y="411" font-size="20" fill="#17685b" font-weight="600">Unfinished checks</text>
+<text x="335" y="443" font-size="16" fill="#53675d">Reason / last checked / next action / existing content</text>
+<text x="52" y="403" font-size="14" fill="#60716a">Next run resumes</text><text x="52" y="426" font-size="14" fill="#60716a">the relevant check.</text>
+<text x="46" y="515" font-size="14" fill="#60716a">For example: a guide still generating, a missing translation, or an affiliation to verify.</text>
+</g></svg>

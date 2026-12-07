@@ -1,0 +1,152 @@
+<article class="post-content" aria-labelledby="post-title">
+  <header class="post-header">
+    <a class="post-back" href="../blog.html">&larr; Blog</a>
+    <div class="post-meta"><time datetime="2026-12-07">December 7, 2026</time><span>Kaiyu Li</span><span>Research tools</span></div>
+    <div class="post-languages" role="group" aria-label="Article language"><span lang="en" aria-current="page">English</span><a href="how-to-build-a-remote-sensing-paper-website-zh.html" lang="zh-CN" hreflang="zh-CN">中文</a></div>
+    <h1 id="post-title">How to Build a Remote Sensing Paper Website</h1>
+    <p class="post-deck">Adding search, topic filters, and bilingual guides to an existing GitHub paper list, then keeping it updated twice a week.</p>
+  </header>
+
+  <p>I maintain a remote sensing paper list on GitHub called <a href="https://github.com/earth-insights/Advanced-Earth-Observation">Advanced Earth Observation</a>. It started with Markdown files grouped by topic, each containing paper titles, years, and links. Adding a paper was easy, but finding one by year or checking its affiliations meant opening several pages.</p>
+  <p>I used Codex to build a website for the collection, called <a href="https://earth-insights.github.io/Advanced-Earth-Observation/">Research Atlas</a>. It keeps the Markdown lists and adds search, filters, and English and Chinese reading guides. We also filled gaps in the collection and set up scheduled updates. This post explains how the pieces fit together, with a reusable agent skill at the end.</p>
+  <p class="post-note">The screenshots show the December 7, 2026 build, which contained 848 papers across 19 topics.</p>
+
+  <figure>
+    <a href="../assets/blog/remote-sensing-paper-website/atlas-home.png"><img src="../assets/blog/remote-sensing-paper-website/atlas-home.png" alt="Research Atlas homepage showing the Earth visualization, site navigation, and latest update highlights" width="1440" height="1000" fetchpriority="high"></a>
+    <figcaption>Figure 1. The homepage, with a rotating, draggable Earth. Scroll down for picks from the latest update and the full paper library.</figcaption>
+  </figure>
+
+  <nav class="post-toc" aria-label="Article contents">
+    <strong>In this article</strong>
+    <ol>
+      <li><a href="#editorial-scope">Choosing papers</a></li>
+      <li><a href="#discovery">Finding the missing papers</a></li>
+      <li><a href="#architecture">Keeping Markdown, adding JSON</a></li>
+      <li><a href="#identity">One record per paper</a></li>
+      <li><a href="#guides">Putting guides beside the papers</a></li>
+      <li><a href="#reader-experience">Browsing the collection</a></li>
+      <li><a href="#publishing">Building and publishing</a></li>
+      <li><a href="#maintenance">Keeping it updated</a></li>
+      <li><a href="#agent-skill">Reusing the workflow</a></li>
+    </ol>
+  </nav>
+
+  <section id="editorial-scope">
+    <h2>Choosing papers</h2>
+    <p>The collection follows remote sensing research that connects with newer AI methods. Foundation models, VLMs, agents, open-world learning, and reusable geospatial representations are useful search terms. They are starting points, and we add other directions when the work fits.</p>
+    <p>I look for something specific in each candidate paper. It might introduce a pretraining method suited to satellite data, transfer to an unseen region, or provide a benchmark that separates existing methods. Applying a familiar model to another standard dataset is usually less compelling.</p>
+    <p>The topics reflect how people look for papers: by task, model family, or application. Datasets and benchmarks sit under their relevant topics and use the same navigation as other subtopics. When a paper belongs in several places, we keep an entry in each.</p>
+  </section>
+
+  <section id="discovery">
+    <h2>Finding the missing papers</h2>
+    <p>The repository had gone without updates for a while, so the first pass included older work. We searched Google Scholar and arXiv, then checked the previous five years of major AI, computer vision, machine learning, and NLP conferences. Official proceedings provide the venue and acceptance information; author repositories and project pages provide the code links.</p>
+    <p>For relevant papers, we followed the related-work sections and comparison tables. These often reveal work that keyword searches miss because the title omits remote sensing or uses terminology from another field. We then checked earlier references and later citing papers, merging duplicates into existing records.</p>
+    <p>Regular updates also check the <a href="https://www.alphaxiv.org/?feed=earth-observation-research-zbz8mw">alphaXiv Earth observation feed</a> for new candidates. We save the candidate list and review progress so the next run can continue without repeating the same searches.</p>
+  </section>
+
+  <section id="architecture">
+    <h2>Keeping Markdown, adding JSON</h2>
+    <p>I wanted the repository to remain easy to edit after adding the website. Contributors can still add a paper with one Markdown entry, without learning a web framework. Longer material, including authors, affiliations, abstracts, and guides, lives in separate JSON files.</p>
+    <p>A Python script reads the Markdown entries, merges the matching JSON records, and generates a search catalog and individual paper pages. The result is a static site hosted on GitHub Pages, with no backend or database service.</p>
+    <figure>
+      <a href="../assets/blog/remote-sensing-paper-website/architecture.svg"><img src="../assets/blog/remote-sensing-paper-website/architecture.svg" alt="Architecture diagram connecting research sources to editorial Markdown, structured evidence, and a validated static research website" width="1120" height="750" loading="lazy"></a>
+      <figcaption>Figure 2. Markdown holds the paper lists, JSON holds the details, and Python generates the static website.</figcaption>
+    </figure>
+    <p>The main files are organized like this in the repository:</p>
+    <pre><code>Advanced-Earth-Observation/
+  *.md                         # Editorial paper lists and topic sections
+  data/
+    topics.json                # Topic names and translations
+    paper-metadata.json        # Stable IDs, authors, abstracts, sources
+    paper-affiliations.json    # Paper-time institutions and evidence
+    guides/&lt;paper-id&gt;.json     # Full English and Chinese guides
+    highlights.json            # Representative papers from an update
+    alphaxiv-status.json       # Last checked overview states
+  site/                        # HTML, CSS, JavaScript, globe assets
+  scripts/
+    sync_catalog.py            # Parse, merge, sort, and validate
+    build_site.py              # Generate the deployable site
+  tests/
+  .github/workflows/pages.yml</code></pre>
+    <p>Moving a paper to another topic changes its memberships, while a layout change stays in the website files. Neither requires regenerating the guide, and the build runs offline once the content is ready.</p>
+  </section>
+
+  <section id="identity">
+    <h2>One record per paper</h2>
+    <p>A paper can have an arXiv preprint, a conference version, and a project page, with entries under several topics. We give it one record and a stable ID connecting its metadata, guide, and page. When we find a published version, we add the link without changing that ID.</p>
+    <p>For example, a VLM paper on change detection might appear under both Language &amp; Vision and Change Understanding. Both entries open the same guide and share a permanent URL. That is why this build has 939 topic memberships for 848 papers.</p>
+    <p>Within each topic, papers follow the repository's oldest-first order, using the listed year and then first arXiv submission order. Year-only entries come last within their year and retain their relative order. The browser also offers newest-first sorting, and we store publication dates separately from collection update dates.</p>
+    <p>Affiliations appear below the author list and come from the paper or publication-specific publisher records. If those pages omit them, we look for an accepted manuscript or an institutional copy. Authors can move after publication, so their current homepage may give the wrong institution. Each affiliation record keeps the source we used for later checking.</p>
+  </section>
+
+  <section id="guides">
+    <h2>Putting guides beside the papers</h2>
+    <p>I wanted readers to get a fuller introduction before deciding whether to open the paper. Each entry therefore includes a reading guide in English and Chinese alongside its abstract.</p>
+    <p>We check alphaXiv first and import the complete English overview when one exists for the matching paper. Headings, tables, equations, and figures are retained, with a small <em>Reproduced from alphaXiv</em> attribution linking to the source. The importer removes scripts and site controls, and paper links also prefer verified alphaXiv pages.</p>
+    <p>When a matching page has no overview, we request generation through the page and import the result after it finishes. We use an existing Chinese version or translate the English guide, keeping terms such as Transformer and Agent in English. The body needs checking because a Chinese URL can still show English text.</p>
+    <p>For papers without an alphaXiv entry, we write a guide from the paper or author materials we have read. It explains the design choices, experiments, and what the results show. If only the abstract is available, the guide stays within that material. Independently written and reproduced guides have different labels on the page.</p>
+    <p>The guide file keeps its source URL, check time, and checksums for the original and published bodies. Those fields help us inspect changes during later imports or edits. Full guides load per paper, so opening the homepage does not download hundreds of articles.</p>
+  </section>
+
+  <section id="reader-experience">
+    <h2>Browsing the collection</h2>
+    <p>I chose a dark background, cyan accents, and a slowly rotating Earth for the homepage. The globe projects Natural Earth land geometry onto Canvas 2D and can be dragged to change the view. Drawing pauses when it leaves the screen or the tab goes into the background. It starts still for visitors who prefer reduced motion.</p>
+    <p>The paper library sits below, with topics on the left and search and filters on the right. Readers can search titles, authors, methods, and institutions, then filter by year, subtopic, or code availability. Cards show a title, affiliations, and a short introduction before opening the full guide.</p>
+    <figure>
+      <a href="../assets/blog/remote-sensing-paper-website/atlas-library.png"><img src="../assets/blog/remote-sensing-paper-website/atlas-library.png" alt="Research library showing topic navigation, search, year and subtopic filters, chronological sorting, and paper cards with affiliations" width="1440" height="1060" loading="lazy"></a>
+      <figcaption>Figure 3. The paper library, with topic navigation on the left and searchable cards showing years, titles, and affiliations.</figcaption>
+    </figure>
+    <p>Every paper has its own URL for bookmarking or sharing, plus links to the source and a BibTeX citation. Reading lists are saved in the browser without requiring an account. A static index also lets readers browse the collection without JavaScript.</p>
+    <p>The homepage highlights a few papers from different directions added in the latest update, with a short reason for each pick. The displayed date belongs to that update, and some papers may have been published earlier. If a maintenance run adds nothing, the previous selection stays in place.</p>
+  </section>
+
+  <section id="publishing">
+    <h2>Building and publishing</h2>
+    <p>Before publishing, we run the tests and then build the site. Tests cover catalog parsing, guide imports, and browser helpers; the strict build checks required metadata, sources, and bilingual content. These are the commands used in the repository for those checks:</p>
+    <pre><code>python -m unittest discover -s tests -q
+node --test tests/test_browser_helpers.cjs
+python scripts/build_site.py</code></pre>
+    <p>We also open the affected pages at desktop and phone sizes. That catches long titles spilling out, incorrect search results, broken paper links, or language controls showing the wrong body. For the globe, we check actual movement, keyboard controls, and reduced-motion behavior.</p>
+    <p>After a push, GitHub Actions repeats the checks and publishes the generated <code>_site/</code> directory through GitHub Pages. We confirm the workflow succeeded and open the public page afterward. Readers get files that have already been built, without live requests to literature services.</p>
+  </section>
+
+  <section id="maintenance">
+    <h2>Keeping it updated</h2>
+    <p>I scheduled maintenance for Wednesday and Saturday at 09:00 in Asia/Shanghai. Each run checks new papers and picks up unfinished work from the previous run. Selected papers get metadata and guides, followed by updated highlights, tests, and publication.</p>
+    <figure>
+      <a href="../assets/blog/remote-sensing-paper-website/maintenance.svg"><img src="../assets/blog/remote-sensing-paper-website/maintenance.svg" alt="Maintenance workflow with a publication path for verified records and a persistent queue for unresolved source or generation checks" width="1120" height="550" loading="lazy"></a>
+      <figcaption>Figure 4. Each update handles new papers and existing tasks. Finished changes are published; unfinished checks are saved for another run.</figcaption>
+    </figure>
+    <p>If an overview is still generating, we save the request and check it again later. A missing Chinese version becomes a translation task, with the reason and next action recorded. Existing guides stay in place while we wait, and we avoid submitting the same request repeatedly.</p>
+    <p>Local disk space is limited, so papers with alphaXiv overviews do not get another PDF download. When we need to read the full paper, we download it temporarily and remove the PDF and extracted text afterward. The metadata, guide, and source records stay with the site.</p>
+    <p>The scheduled instruction contains the work that future updates need to do. Completed interface features and earlier styling decisions do not need repeating in every run. File formats and commands belong in the repository's maintenance document, where we can update them alongside the code.</p>
+  </section>
+
+  <section id="agent-skill">
+    <h2>Reusing the workflow</h2>
+    <p>Much of this work carries over to a paper collection in another field. The agent still needs to read the existing lists, merge duplicates, gather sources and guides, and generate the pages. I put those instructions into an English skill for building and updating similar sites.</p>
+    <p>The skill is a <code>SKILL.md</code> file with YAML front matter containing its name and description. The body gives the agent the instructions, and both language versions of this post use the same file.</p>
+    <p><a href="../assets/blog/remote-sensing-paper-website/remote-sensing-atlas/SKILL.md" download="SKILL.md">Download SKILL.md</a></p>
+    <pre><code>remote-sensing-atlas/
+  SKILL.md</code></pre>
+    <p>Place the folder in your agent's skill directory, then give it the repository path and a task such as this:</p>
+    <pre><code>Use $remote-sensing-atlas to turn this curated literature repository
+into a searchable static research website. Preserve the existing
+paper IDs and taxonomy, add sourced English and Chinese guides,
+and prepare a validated local preview.</code></pre>
+    <pre class="post-skill" lang="en" aria-label="Complete remote-sensing-atlas agent skill"><code>{{AGENT_SKILL}}</code></pre>
+  </section>
+
+  <section class="post-resources" id="resources">
+    <h2>Project resources</h2>
+    <p>The site, code, and maintenance notes are available at these links:</p>
+    <ul>
+      <li><a href="https://earth-insights.github.io/Advanced-Earth-Observation/">Research Atlas</a>: the published paper website.</li>
+      <li><a href="https://github.com/earth-insights/Advanced-Earth-Observation">Advanced Earth Observation</a>: the editorial repository and source code.</li>
+      <li><a href="https://github.com/earth-insights/Advanced-Earth-Observation/blob/main/docs/WEBSITE.md">Website maintenance guide</a>: data conventions, build commands, provenance, and deployment.</li>
+      <li><a href="https://github.com/earth-insights/Advanced-Earth-Observation/blob/main/.github/workflows/pages.yml">Publishing workflow</a>: validation and GitHub Pages deployment.</li>
+      <li><a href="../assets/blog/remote-sensing-paper-website/remote-sensing-atlas/SKILL.md" download="SKILL.md">Reusable agent skill</a>: the exact source embedded in this article.</li>
+    </ul>
+  </section>
+</article>

@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = {
     "index.html", "publications.html", "experience.html", "honors.html",
     "services.html", "teaching.html", "blog.html",
+    "blog/how-to-build-a-remote-sensing-paper-website.html",
+    "blog/how-to-build-a-remote-sensing-paper-website-zh.html",
 }
 
 

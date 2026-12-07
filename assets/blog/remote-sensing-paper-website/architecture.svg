@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="750" viewBox="0 0 1120 750" role="img" aria-labelledby="title desc">
+<title id="title">From a curated repository to a static research atlas</title>
+<desc id="desc">Discovery sources feed editorial Markdown and structured records. A validated offline build produces searchable browsing, individual paper pages, and bilingual reading guides. Verified maintenance changes return to the source repository.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#748982"/></marker></defs>
+<rect width="1120" height="750" fill="#f7faf8"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#243331">
+<text x="46" y="55" font-size="28" font-weight="650">How the site is built</text>
+<text x="46" y="84" font-size="16" fill="#60716a">A Python build combines Markdown paper lists with JSON records.</text>
+<g font-size="16" fill="#17685b" font-weight="600">
+<text x="46" y="139">DISCOVER</text><text x="378" y="139">VERIFY &amp; ORGANIZE</text><text x="762" y="139">BUILD &amp; READ</text></g>
+<g stroke="#d5e0da" fill="#fff">
+<rect x="46" y="162" width="272" height="240" rx="6"/><rect x="378" y="162" width="324" height="152" rx="6"/>
+<rect x="378" y="340" width="324" height="254" rx="6"/><rect x="762" y="162" width="312" height="432" rx="6"/>
+</g>
+<g font-size="20" font-weight="600">
+<text x="68" y="198">Research sources</text><text x="400" y="198">Markdown files</text><text x="400" y="376">JSON records</text><text x="784" y="198">Static website</text></g>
+<g font-size="17" fill="#53675d">
+<text x="68" y="236">arXiv &amp; Google Scholar</text><text x="68" y="269">alphaXiv topic feed</text><text x="68" y="302">Official proceedings</text><text x="68" y="335">References &amp; cited-by</text><text x="68" y="378" font-size="14">Review papers before adding them.</text>
+<text x="400" y="235">Markdown topic files</text><text x="400" y="267">Titles, chronology, memberships</text>
+<text x="400" y="414">Stable paper IDs &amp; metadata</text><text x="400" y="447">Affiliations from the paper</text><text x="400" y="480">English &amp; Chinese guides</text><text x="400" y="513">Source URLs &amp; checksums</text><text x="400" y="561" font-size="14">Keep unfinished checks for next time.</text>
+<text x="784" y="243">Search &amp; topic filters</text><text x="784" y="283">Chronological browsing</text><text x="784" y="323">Latest update highlights</text><text x="784" y="363">Permanent paper pages</text><text x="784" y="403">Guides loaded per paper</text><text x="784" y="443">Reading list &amp; BibTeX</text>
+</g>
+<path d="M318 238H370M540 314V332M702 447H754" fill="none" stroke="#748982" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M182 402V468H370" fill="none" stroke="#748982" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="784" y="494" width="268" height="73" rx="4" fill="#e8f2ed"/>
+<text x="800" y="523" font-size="16" fill="#17685b" font-weight="600">Strict build + GitHub Pages</text>
+<text x="800" y="548" font-size="14" fill="#53675d">Build from the saved local records</text>
+<path d="M918 594V638H540V602" fill="none" stroke="#748982" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="624" y="665" font-size="15" fill="#60716a">Save checked updates in the repository.</text>
+<text x="46" y="712" font-size="14" fill="#60716a">Advanced Earth Observation / Research Atlas</text>
+</g></svg>

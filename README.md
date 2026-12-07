@@ -18,6 +18,9 @@ server exposes only generated HTML and the assets directory.
   each publication can have multiple topics.
 - `content/student-profiles.json`: verified student homepages and Google Scholar
   profiles used in the Teaching mentoring list, with verification sources.
+- `content/blog/`: article source fragments rendered with the shared site layout.
+- `assets/blog/remote-sensing-paper-website/`: Research Atlas screenshots,
+  architecture and maintenance diagrams, and the downloadable agent skill.
 - `assets/style.css`: responsive visual styles.
 - `assets/app.js`: mobile navigation and publication filters.
 - `assets/`: locally stored research figures and profile photo.
@@ -32,9 +35,13 @@ Topic keys and display labels are defined in `TOPICS` in `scripts/build.py`.
 Publication records, experience, awards, service, and talks are imported from
 the archived homepage. Review imported metadata before publishing. Teaching
 lists the user-provided Discrete Mathematics teaching assistant appointments
-(Fall 2025, Spring 2026, Fall 2026); Blog has no posts yet and displays a
-short empty-state message. No CV file was available, so there is no placeholder
-download link.
+(Fall 2025, Spring 2026, Fall 2026). Blog includes "How to Build a Remote Sensing
+Paper Website" at `blog/how-to-build-a-remote-sensing-paper-website.html`,
+with a Chinese version at `blog/how-to-build-a-remote-sensing-paper-website-zh.html`.
+Both versions link to each other and embed the same English
+`remote-sensing-atlas/SKILL.md` directly at build time, so their displayed
+and downloadable skill instructions stay identical.
+No CV file was available, so there is no placeholder download link.
 
 The site is published as static HTML from the repository root. `.nojekyll`
 disables the previous Jekyll build for this layout.
