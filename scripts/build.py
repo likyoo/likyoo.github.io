@@ -181,7 +181,7 @@ home = f"""
   <p>I am a third-year Ph.D. student at <a href="https://www.xjtu.edu.cn/">Xi'an Jiaotong University</a>,
   advised by <a href="https://gr.xjtu.edu.cn/en/web/caoxiangyong">Prof. Xiangyong Cao</a>,
   <a href="https://gr.xjtu.edu.cn/en/web/dymeng">Prof. Deyu Meng</a>, and
-  <a href="https://gr.xjtu.edu.cn/en/web/zhiwang">Prof. Zhi Wang</a>.</p>
+  <a href="https://gr.xjtu.edu.cn/zhi_wang/">Prof. Zhi Wang</a>.</p>
   <p>My research focuses on open-vocabulary perception and multimodal intelligence for Earth observation.</p>
   <p class="availability"><span class="status-dot" aria-hidden="true"></span>Seeking faculty and research positions for 2027.
   <a href="mailto:likyoo@stu.xjtu.edu.cn">Get in touch <span aria-hidden="true">&rarr;</span></a></p>
