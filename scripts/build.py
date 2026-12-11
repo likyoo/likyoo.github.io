@@ -393,6 +393,10 @@ POST_VERSIONS = {
         "lang": "zh-CN",
     },
 }
+VISITOR_WIDGET = """<div class="visitor-counter" aria-label="Site visitor counter">
+<span class="visitor-counter-label">Visitors</span>
+<script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=PNFeb6zGTxg115_fhLLe06BTi-UCx5BDNfpD_NqTHeE&cl=17685b&w=a"></script>
+</div>"""
 post_pages = {}
 for route in POST_VERSIONS:
     post_source = (ROOT / f"content/{route}.html").read_text(encoding="utf-8")
@@ -426,6 +430,7 @@ for name, page_content in PAGES.items():
         for route, value in POST_VERSIONS.items()
     ) if version else ""
     navigation = "".join(f'<a href="{prefix}{key}.html"{" aria-current=\"page\"" if key == active_page else ""}>{value}</a>' for key, value in NAV)
+    visitor_widget = VISITOR_WIDGET if name == "index" or name in POST_VERSIONS else ""
     document = f"""<!doctype html>
 <html lang="{language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{label} | Kaiyu Li (李开宇)</title>
@@ -447,7 +452,7 @@ for name, page_content in PAGES.items():
 <a href="https://dblp.org/pid/131/2839.html"><img src="{prefix}assets/icons/dblp.svg" alt="" aria-hidden="true" width="16" height="16">DBLP</a>
 <a href="https://orcid.org/0000-0002-8015-6245"><img src="{prefix}assets/icons/orcid.svg" alt="" aria-hidden="true" width="16" height="16">ORCID</a></div></aside>
 <main id="main">{page_content}</main></div>
-<footer class="site-footer"><span>&copy; 2026 Kaiyu Li</span><a href="#main">Back to top &uarr;</a></footer>
+<footer class="site-footer"><span>&copy; 2026 Kaiyu Li</span>{visitor_widget}<a href="#main">Back to top &uarr;</a></footer>
 </body></html>"""
     destination = ROOT / f"{name}.html"
     destination.parent.mkdir(parents=True, exist_ok=True)

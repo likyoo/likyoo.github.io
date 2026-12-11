@@ -160,6 +160,9 @@ html[lang="zh-CN"] .post-header h1 { text-wrap: balance; }
 .post-resources { border-top: 1px solid var(--line); padding-top: 25px; }
 .post-content .post-note { font-size: 13px; color: var(--muted); border-left: 2px solid #a4bcb2; padding-left: 16px; }
 .site-footer { border-top: 1px solid var(--line); max-width: 1112px; margin: 0 auto; padding: 22px 0; display: flex; gap: 25px; color: #89938d; font-size: 11px; }
+.visitor-counter { display: inline-flex; align-items: center; gap: 8px; min-height: 24px; color: var(--muted); }
+.visitor-counter-label { color: var(--green); font-size: 11px; font-weight: 600; }
+.visitor-counter script { display: inline-block; min-width: 120px; }
 .site-footer a { margin-left: auto; color: var(--muted); }
 .skip-link { position: fixed; top: -60px; left: 12px; background: #fff; padding: 8px 15px; z-index: 100; }
 .skip-link:focus { top: 9px; }
