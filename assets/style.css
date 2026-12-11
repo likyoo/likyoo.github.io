@@ -161,7 +161,6 @@ html[lang="zh-CN"] .post-header h1 { text-wrap: balance; }
 .post-content .post-note { font-size: 13px; color: var(--muted); border-left: 2px solid #a4bcb2; padding-left: 16px; }
 .site-footer { border-top: 1px solid var(--line); max-width: 1112px; margin: 0 auto; padding: 22px 0; display: flex; gap: 25px; color: #89938d; font-size: 11px; }
 .profile-visitor { margin: 26px 13px 0; padding-top: 20px; border-top: 1px solid var(--line); overflow: hidden; text-align: left; color: var(--muted); }
-.profile-visitor-label { display: block; margin-bottom: 8px; color: #697873; font-size: 11px; font-weight: 500; }
 .profile-visitor script { display: block; max-width: 100%; }
 .profile-visitor #mapmyvisitors-widget { display: block; max-width: 100%; filter: grayscale(1) saturate(.2); opacity: .82; }
 .site-footer a { margin-left: auto; color: var(--muted); }

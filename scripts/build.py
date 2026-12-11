@@ -394,7 +394,6 @@ POST_VERSIONS = {
     },
 }
 VISITOR_WIDGET = """<div class="profile-visitor" aria-label="Site visitor counter">
-<span class="profile-visitor-label">Visitors</span>
 <script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=PNFeb6zGTxg115_fhLLe06BTi-UCx5BDNfpD_NqTHeE&cl=ffffff&w=a"></script>
 </div>"""
 post_pages = {}
