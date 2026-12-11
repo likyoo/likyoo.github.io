@@ -160,9 +160,10 @@ html[lang="zh-CN"] .post-header h1 { text-wrap: balance; }
 .post-resources { border-top: 1px solid var(--line); padding-top: 25px; }
 .post-content .post-note { font-size: 13px; color: var(--muted); border-left: 2px solid #a4bcb2; padding-left: 16px; }
 .site-footer { border-top: 1px solid var(--line); max-width: 1112px; margin: 0 auto; padding: 22px 0; display: flex; gap: 25px; color: #89938d; font-size: 11px; }
-.visitor-counter { display: inline-flex; align-items: center; gap: 8px; min-height: 24px; color: var(--muted); }
-.visitor-counter-label { color: var(--green); font-size: 11px; font-weight: 600; }
-.visitor-counter script { display: inline-block; min-width: 120px; }
+.profile-visitor { margin: 26px 13px 0; padding-top: 20px; border-top: 1px solid var(--line); overflow: hidden; text-align: left; color: var(--muted); }
+.profile-visitor-label { display: block; margin-bottom: 8px; color: #697873; font-size: 11px; font-weight: 500; }
+.profile-visitor script { display: block; max-width: 100%; }
+.profile-visitor #mapmyvisitors-widget { display: block; max-width: 100%; filter: grayscale(1) saturate(.2); opacity: .82; }
 .site-footer a { margin-left: auto; color: var(--muted); }
 .skip-link { position: fixed; top: -60px; left: 12px; background: #fff; padding: 8px 15px; z-index: 100; }
 .skip-link:focus { top: 9px; }
@@ -199,6 +200,7 @@ html[lang="zh-CN"] .post-header h1 { text-wrap: balance; }
   .profile-wechat { margin-top: 3px; font-size: 11px; }
   .profile-links { grid-column: 1 / -1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 15px; margin: 17px 0 0; padding: 0; border: 0; }
   .profile-links a { font-size: 11px; gap: 5px; }
+  .profile-visitor { margin: 20px 0 0; padding-top: 16px; }
   h1 { font-size: 26px; }
   h2 { font-size: 20px; }
   .eyebrow { font-size: 9px; }

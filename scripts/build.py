@@ -393,9 +393,9 @@ POST_VERSIONS = {
         "lang": "zh-CN",
     },
 }
-VISITOR_WIDGET = """<div class="visitor-counter" aria-label="Site visitor counter">
-<span class="visitor-counter-label">Visitors</span>
-<script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=PNFeb6zGTxg115_fhLLe06BTi-UCx5BDNfpD_NqTHeE&cl=17685b&w=a"></script>
+VISITOR_WIDGET = """<div class="profile-visitor" aria-label="Site visitor counter">
+<span class="profile-visitor-label">Visitors</span>
+<script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=PNFeb6zGTxg115_fhLLe06BTi-UCx5BDNfpD_NqTHeE&cl=ffffff&w=a"></script>
 </div>"""
 post_pages = {}
 for route in POST_VERSIONS:
@@ -450,9 +450,9 @@ for name, page_content in PAGES.items():
 <div class="profile-links"><a href="{SCHOLAR}"><img src="{prefix}assets/icons/googlescholar.svg" alt="" aria-hidden="true" width="16" height="16">Google Scholar</a>
 <a href="https://github.com/likyoo"><img src="{prefix}assets/icons/github.svg" alt="" aria-hidden="true" width="16" height="16">GitHub</a>
 <a href="https://dblp.org/pid/131/2839.html"><img src="{prefix}assets/icons/dblp.svg" alt="" aria-hidden="true" width="16" height="16">DBLP</a>
-<a href="https://orcid.org/0000-0002-8015-6245"><img src="{prefix}assets/icons/orcid.svg" alt="" aria-hidden="true" width="16" height="16">ORCID</a></div></aside>
+<a href="https://orcid.org/0000-0002-8015-6245"><img src="{prefix}assets/icons/orcid.svg" alt="" aria-hidden="true" width="16" height="16">ORCID</a></div>{visitor_widget}</aside>
 <main id="main">{page_content}</main></div>
-<footer class="site-footer"><span>&copy; 2026 Kaiyu Li</span>{visitor_widget}<a href="#main">Back to top &uarr;</a></footer>
+<footer class="site-footer"><span>&copy; 2026 Kaiyu Li</span><a href="#main">Back to top &uarr;</a></footer>
 </body></html>"""
     destination = ROOT / f"{name}.html"
     destination.parent.mkdir(parents=True, exist_ok=True)
