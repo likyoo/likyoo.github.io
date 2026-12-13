@@ -69,6 +69,49 @@ def publication_metadata(value):
     )
 
 
+VENUE_TOKENS = (
+    "ACM MM", "ISPRS P&RS", "NeurIPS", "CVPRW", "CVPR", "ECCV", "ICCV",
+    "ICML", "AAAI", "TGRS", "TIP", "GRSL", "JIG", "COMPAG", "arXiv",
+)
+
+
+def normalize_venue(value):
+    value = re.sub(r"\s+", " ", value).strip(" .,")
+    value = re.sub(r"([A-Za-z&]+)[’'](20\d\d)", r"\1 \2", value)
+    year = re.search(r"\b20(?:1\d|2\d)\b", value)
+    if not year:
+        return value, ""
+    base = value[:year.end()].strip(" .,")
+    suffix = value[year.end():].strip(" .,")
+    return base, suffix
+
+
+def split_citation_details(value, href=""):
+    value = re.sub(r"\s+", " ", value).strip(" .,")
+    notes = []
+    for match in re.findall(r"\(([^()]*(?:author|leader)[^()]*)\)", value, flags=re.I):
+        notes.append(match.strip())
+    value = re.sub(r"\s*\([^()]*(?:author|leader)[^()]*\)", "", value, flags=re.I)
+    venue_start = None
+    for token in VENUE_TOKENS:
+        match = re.search(rf"(?<![A-Za-z]){re.escape(token)}(?![A-Za-z])", value, flags=re.I)
+        if match and (venue_start is None or match.start() < venue_start):
+            venue_start = match.start()
+    if venue_start is not None:
+        authors = value[:venue_start].strip(" .,")
+        venue_raw = value[venue_start:].strip(" .,")
+    else:
+        authors = value
+        venue_raw = ""
+    venue, suffix = normalize_venue(venue_raw)
+    if suffix:
+        notes.append(suffix)
+    if not venue and href.startswith("https://arxiv.org/abs/"):
+        year = "20" + href.split("/abs/")[1][:2]
+        venue = f"arXiv {year}"
+    return authors, venue, ". ".join(dict.fromkeys(n for n in notes if n))
+
+
 def honors_content():
     awards = BeautifulSoup(source_list("-honors-and-awards"), "html.parser")
     for item in awards.select("li"):
@@ -262,7 +305,11 @@ for node in section("-selected-publications"):
             details = undecorated(text(details_node)).removeprefix(f"[{before}]").strip(" ,.")
             resource_links = [(text(a), a.get("href")) for a in item.find_all("a")[1:] if a.get("href", "").startswith("https://") and text(a)]
             details = re.sub(r"\s+\.", ".", details)
-            papers.append(dict(title=title, href=link.get("href", ""), venue=details, authors="", links=resource_links, topic=topic, tag=before))
+            authors, venue, notes = split_citation_details(
+                details, link.get("href", "")
+            )
+            papers.append(dict(title=title, href=link.get("href", ""), venue=venue,
+                               authors=authors, notes=notes, links=resource_links, topic=topic, tag=before))
 
 unique = {}
 for paper in papers:
@@ -270,6 +317,16 @@ for paper in papers:
         unique[paper["title"]] = paper
 papers = list(unique.values())
 for paper in papers:
+    paper.setdefault("notes", "")
+    paper["venue"], venue_notes = normalize_venue(paper["venue"])
+    pending_notes = ". ".join(
+        part for part in [paper["notes"], venue_notes] if part
+    )
+    for distinction in ("Oral", "Highlight"):
+        if re.search(rf"\b{distinction}\b", pending_notes, flags=re.I):
+            paper["venue"] = f"{paper['venue']} {distinction}"
+            pending_notes = re.sub(rf"\b{distinction}\b", "", pending_notes, flags=re.I)
+    paper["notes"] = re.sub(r"\s+", " ", pending_notes).strip(" .")
     years = re.findall(r"\b20(?:1\d|2\d)\b", paper["venue"])
     if years:
         paper["year"] = years[-1]
@@ -293,26 +350,28 @@ for paper in papers:
     if role:
         authors_text = authors_text.replace("(Project leader)", "").strip()
         details_text = details_text.replace("(Project leader)", "").strip()
-        if authors_text:
-            authors_text += f" ({role})"
-        else:
-            details_text += f" ({role})"
+        paper["notes"] = ". ".join(dict.fromkeys(
+            part for part in [paper.get("notes", ""), role] if part
+        ))
     authors = publication_metadata(authors_text)
     title_html = escape(paper["title"])
     if paper["href"].startswith(("https://", "http://")):
         title_html = f'<a href="{escape(paper["href"])}">{title_html}</a>'
-    details_html = publication_metadata(details_text)
+    venue_html = publication_metadata(details_text)
+    notes_html = publication_metadata(paper.get("notes", ""))
+    authors_block = f'<p class="authors">{authors}</p>' if authors else ""
+    notes_block = f'<p class="publication-notes">{notes_html}</p>' if notes_html else ""
+    optional_blocks = "\n    ".join(block for block in [authors_block, notes_block] if block)
     topic_keys = PUBLICATION_TOPICS[paper["title"]]
     if not topic_keys or len(topic_keys) != len(set(topic_keys)) or set(topic_keys) - TOPICS.keys():
         raise ValueError(f"Invalid topics for {paper['title']}")
     tags = "".join(f'<li>{TOPICS[key]}</li>' for key in topic_keys)
     paper_html += f"""<article class="publication" data-year="{paper['year']}" data-topics="{' '.join(topic_keys)}">
-    <span class="publication-year">{paper['year']}</span><div>
     <h2>{title_html}</h2>
-    <p class="publication-details">{details_html}</p>
-    {f'<p class="authors">{authors}</p>' if authors else ''}
+    <p class="publication-venue">{venue_html}</p>
+    {optional_blocks}
     <ul class="publication-topics" aria-label="Research topics">{tags}</ul>
-    <div class="resource-links">{links}</div></div></article>"""
+    <div class="resource-links">{links}</div></article>"""
 
 year_options = "".join(f'<option>{year}</option>' for year in sorted({p["year"] for p in papers}, reverse=True))
 topic_options = "".join(f'<option value="{key}">{label}</option>' for key, label in TOPICS.items())

@@ -85,11 +85,11 @@ main > section + section { margin-top: 34px; }
 .publication-filters input::placeholder { color: #909a94; }
 .results-summary { min-height: 56px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
 .results-summary button { border: 0; color: var(--green); background: transparent; padding: 5px 0; font-size: 12px; }
-.publication { display: grid; grid-template-columns: 45px minmax(0, 1fr); gap: 18px; border-bottom: 1px solid var(--line); padding: 23px 0; }
+.publication { border-bottom: 1px solid var(--line); padding: 23px 0; }
 .publication h2 { font-size: 16px; line-height: 1.55; margin: 0; }
 .publication h2 a { color: var(--ink); }
-.publication-year { color: var(--muted); font-size: 12px; padding-top: 4px; }
-.publication-details { margin-top: 7px; font-size: 13px; color: var(--muted); }
+.publication-venue { margin-top: 7px; font-size: 13px; color: var(--green); font-weight: 600; }
+.publication-notes { margin-top: 5px; font-size: 12px; color: var(--accent); }
 .publication-distinction { color: #a34432; font-weight: 500; }
 .authors { margin-top: 5px; color: var(--muted); font-size: 12px; }
 .authors strong { color: var(--ink); }
@@ -210,7 +210,7 @@ html[lang="zh-CN"] .post-header h1 { text-wrap: balance; }
   .work-grid { gap: 25px; }
   .work p { min-height: 65px; }
   .site-footer { margin-inline: 22px; flex-wrap: wrap; gap: 4px 20px; }
-  .publication { grid-template-columns: 36px minmax(0, 1fr); gap: 10px; }
+  .publication { padding-block: 21px; }
   .post-header h1 { font-size: 28px; }
   .post-deck { font-size: 16px; }
   .post-content { font-size: 14px; }
