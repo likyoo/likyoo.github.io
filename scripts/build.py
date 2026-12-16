@@ -78,6 +78,7 @@ VENUE_TOKENS = (
 def normalize_venue(value):
     value = re.sub(r"\s+", " ", value).strip(" .,")
     value = re.sub(r"([A-Za-z&]+)[’'](20\d\d)", r"\1 \2", value)
+    value = re.sub(r"^(TGRS|TIP|GRSL)\b", r"IEEE \1", value)
     year = re.search(r"\b20(?:1\d|2\d)\b", value)
     if not year:
         return value, ""
