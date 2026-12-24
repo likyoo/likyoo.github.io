@@ -178,7 +178,7 @@ WORKS = [
         "code": "https://github.com/likyoo/DynamicEarth",
     },
     {
-        "name": "OVEarth-Bench", "venue": "AAAI 2027", "distinction": "",
+        "name": "OVEarth-Bench", "venue": "AAAI 2027", "distinction": "Oral",
         "image": "assets/ovearth-bench-pipeline.png",
         "description": "Evaluating category breadth and query diversity in open-vocabulary Earth observation.",
         "paper": "https://arxiv.org/abs/2607.27278",
