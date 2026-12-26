@@ -199,13 +199,13 @@ html[lang="zh-CN"] .post-header h1 { text-wrap: balance; }
   .profile-wechat { margin-top: 3px; font-size: 11px; }
   .profile-links { grid-column: 1 / -1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 15px; margin: 17px 0 0; padding: 0; border: 0; }
   .profile-links a { font-size: 11px; gap: 5px; }
-  .profile-visitor { margin: 20px 0 0; padding-top: 16px; }
+  .profile-visitor { width: auto; margin: 30px 0 0; padding-top: 20px; }
   h1 { font-size: 26px; }
   h2 { font-size: 20px; }
   .eyebrow { font-size: 9px; }
   .intro > p:not(.eyebrow) { font-size: 14px; }
   .intro .availability { font-size: 12px; }
-  .availability a { margin-left: 13px; }
+  .availability a { margin-left: 0; }
   main > section + section { margin-top: 29px; }
   .work-grid { gap: 25px; }
   .work p { min-height: 65px; }
@@ -225,7 +225,7 @@ html[lang="zh-CN"] .post-header h1 { text-wrap: balance; }
   .work-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .work p { min-height: 0; }
   .work-image { aspect-ratio: 16 / 9; }
-  .news-scroll { height: 205px; padding-right: 10px; }
+  .news-scroll { height: 250px; padding-right: 10px; }
   .news-list { font-size: 12px; }
   .news-list li { grid-template-columns: 53px minmax(0, 1fr); gap: 8px; }
   .section-note { display: none; }

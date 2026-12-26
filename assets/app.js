@@ -2,6 +2,22 @@ document.documentElement.classList.add("has-js");
 
 const menu = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#site-nav");
+const visitor = document.querySelector(".profile-visitor");
+
+if (visitor) {
+  const visitorHome = document.createComment("visitor-widget");
+  visitor.after(visitorHome);
+  const mobileLayout = window.matchMedia("(max-width: 740px)");
+  const placeVisitor = () => {
+    if (mobileLayout.matches) {
+      document.querySelector("#main").after(visitor);
+    } else {
+      visitorHome.after(visitor);
+    }
+  };
+  placeVisitor();
+  mobileLayout.addEventListener("change", placeVisitor);
+}
 
 function closeMenu() {
   menu.setAttribute("aria-expanded", "false");
